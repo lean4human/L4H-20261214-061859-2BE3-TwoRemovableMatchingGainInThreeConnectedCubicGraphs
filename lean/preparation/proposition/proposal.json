@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every sufficiently large",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ ε : ℝ, 0 < ε ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ G : SimpleGraph (Fin n),\n    graphCubic G → graphKConnected G 3 →\n      ∃ M : Finset (Sym2 (Fin n)), graphRemovable G 2 M ∧\n        (1 / 3 + ε) * (n : ℝ) ≤ (M.card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-22e4ff8382fd9b24f4d1c52f22c971d440414589",
+  "reading": {
+    "en": {
+      "contribution": "The assertion asks whether higher vertex connectivity guarantees a uniform linear gain.",
+      "credit": "Hojin Chu and Shinya Fujita, Removable matchings in cubic graphs, arXiv version one, December 2026.",
+      "motivation": "The assertion asks whether higher vertex connectivity guarantees a uniform linear gain.",
+      "statement": "Is there a real $\\varepsilon>0$ and a threshold $N$ such that every three-vertex-connected cubic graph of order $n\\ge N$ has a two-removable matching of size at least $(1/3+\\varepsilon)n$?",
+      "title": "Improving the two-removable matching coefficient"
+    },
+    "zh": {
+      "contribution": "这一命题问更高点连通度能否统一提高线性系数。",
+      "credit": "Hojin Chu 与 Shinya Fujita，《三正则图中的可移除匹配》，二〇二六年十二月首版 arXiv 预印本。",
+      "motivation": "这一命题问更高点连通度能否统一提高线性系数。",
+      "statement": "是否存在实数 $\\varepsilon>0$ 和整数阈值 $N$，使每个阶为 $n\\ge N$ 的三点连通三正则图都含有大小至少为 $(1/3+\\varepsilon)n$ 的二可移除匹配？",
+      "title": "改进二可移除匹配的线性系数"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-061859-2BE3-TwoRemovableMatchingGainInThreeConnectedCubicGraphs",
+  "review_scope": {
+    "boundary_cases": "Check the exact order threshold and integer rounding in the statement where applicable. A cubic graph with four vertices is the complete graph.",
+    "correspondence": {
+      "conclusion": "Is there a real $\\varepsilon>0$ and a threshold $N$ such that every three-vertex-connected cubic graph of order $n\\ge N$ has a two-removable matching of size at least $(1/3+\\varepsilon)n$?",
+      "correspondence": "The assertion asks whether higher vertex connectivity guarantees a uniform linear gain.",
+      "definitions": "The selected target file gives the finite graph definitions.",
+      "hypotheses": "Graphs, connectivity and matchings have the scope stated in this result. The order is the number of vertices. The vertex and edge versions of connectivity use their respective deletion rules.",
+      "reviewer": "site-review-FB4AKuEltqnHStWzma8h2Ai0oEwhQiEkjfMXZe42FLM",
+      "scope": "Page 13, Problem 5.2",
+      "source_statement": "every sufficiently large"
+    },
+    "dependencies": "Mathlib finite sets, graphs and walks. Multigraph targets label individual edges.",
+    "domains": "Finite vertex sets. Multigraph edge identities and weight domains are explicit where used.",
+    "nonvacuity": "Complete and bipartite cubic graphs supply simple finite controls. Larger-order universal claims quantify every graph above the threshold.",
+    "preparer": "site-publication-22e4ff8382fd9b24f4d1c52f22c971d440414589",
+    "reviewer": "site-review-FB4AKuEltqnHStWzma8h2Ai0oEwhQiEkjfMXZe42FLM",
+    "source_sha256": "44ece85af15647075d256b87a482f261536bc7b6565a481d94bbd83919857c73",
+    "target_digest": "9663cdecca77c31bb0fd105c785301138d75b964513956bd5d09bdd4a8ae86aa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hojin Chu",
+      "Shinya Fujita"
+    ],
+    "locator": "Page 13, Problem 5.2",
+    "path": "README.md",
+    "prior_credit": "Hojin Chu and Shinya Fujita, Removable matchings in cubic graphs, arXiv version one, December 2026.",
+    "revision": "22e4ff8382fd9b24f4d1c52f22c971d440414589",
+    "sha256": "44ece85af15647075d256b87a482f261536bc7b6565a481d94bbd83919857c73"
+  },
+  "source_digest": "44ece85af15647075d256b87a482f261536bc7b6565a481d94bbd83919857c73",
+  "sources": {
+    "README.md": {
+      "sha256": "44ece85af15647075d256b87a482f261536bc7b6565a481d94bbd83919857c73"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\ndef graphCubic {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ v : Fin n, (G.neighborSet v).ncard = 3\n\ndef graphKConnected {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : Prop :=\n  k < n ∧ ∀ S : Finset (Fin n), S.card < k →\n    (G.induce ((S : Set (Fin n))ᶜ)).Connected\n\ndef graphMatching {n : ℕ} (G : SimpleGraph (Fin n))\n    (M : Finset (Sym2 (Fin n))) : Prop :=\n  (M : Set (Sym2 (Fin n))) ⊆ G.edgeSet ∧\n    ∀ e ∈ M, ∀ f ∈ M, ∀ v : Fin n, v ∈ e → v ∈ f → e = f\n\ndef graphRemovable {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ)\n    (M : Finset (Sym2 (Fin n))) : Prop :=\n  graphMatching G M ∧ graphKConnected (G.deleteEdges (M : Set (Sym2 (Fin n)))) k\n\ndef wishpool_target_prop : Prop :=\n  ∃ ε : ℝ, 0 < ε ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ G : SimpleGraph (Fin n),\n    graphCubic G → graphKConnected G 3 →\n      ∃ M : Finset (Sym2 (Fin n)), graphRemovable G 2 M ∧\n        (1 / 3 + ε) * (n : ℝ) ≤ (M.card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "9663cdecca77c31bb0fd105c785301138d75b964513956bd5d09bdd4a8ae86aa"
+  },
+  "target_id": "proposition"
+}

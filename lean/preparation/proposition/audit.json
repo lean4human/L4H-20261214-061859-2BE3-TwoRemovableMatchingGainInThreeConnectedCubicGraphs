@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A gain of zero is excluded, and the main theorem's ceiling of the order plus two divided by three gives no fixed positive gain.",
+      "clause": "source-claim",
+      "conclusion": "The conclusion guarantees at least the order times one third plus epsilon in removable matching edges.",
+      "definitions": "The graph deletion preserves two-vertex connectivity and the witness size is compared as a real number.",
+      "dependencies": "The model uses real order and casts the finite matching cardinality explicitly. The main theorem is background independent of the target.",
+      "hypotheses": "The only graph hypotheses are simplicity, cubicity and three-vertex connectivity at orders beyond the threshold.",
+      "nonvacuity": "Cubic prism graphs give admissible three-vertex-connected examples at unbounded even orders.",
+      "quantifiers": "One positive real epsilon and one finite threshold precede all orders and all graphs, so the gain is uniform.",
+      "scope_and_credit": "The quantified asymptotic question is Problem 5.2 in the assigned edition and concerns the two-removable case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d9dfa16161d2b5621c1dfdeef03dd4d41f52368c2a3280caf0b8daa1935682b5",
+  "repository": "lean4human/L4H-20261214-061859-2BE3-TwoRemovableMatchingGainInThreeConnectedCubicGraphs",
+  "reviewer_operation": "site-review-FB4AKuEltqnHStWzma8h2Ai0oEwhQiEkjfMXZe42FLM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "One positive real epsilon and one finite threshold precede all orders and all graphs, so the gain is uniform. The graph deletion preserves two-vertex connectivity and the witness size is compared as a real number. The only graph hypotheses are simplicity, cubicity and three-vertex connectivity at orders beyond the threshold. The conclusion guarantees at least the order times one third plus epsilon in removable matching edges. A gain of zero is excluded, and the main theorem's ceiling of the order plus two divided by three gives no fixed positive gain. Cubic prism graphs give admissible three-vertex-connected examples at unbounded even orders.",
+  "source_digest": "44ece85af15647075d256b87a482f261536bc7b6565a481d94bbd83919857c73",
+  "target_id": "proposition"
+}
