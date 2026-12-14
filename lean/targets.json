@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-061859-2BE3-TwoRemovableMatchingGainInThreeConnectedCubicGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9663cdecca77c31bb0fd105c785301138d75b964513956bd5d09bdd4a8ae86aa",
+      "source": {
+        "revision": "22e4ff8382fd9b24f4d1c52f22c971d440414589",
+        "path": "README.md",
+        "sha256": "44ece85af15647075d256b87a482f261536bc7b6565a481d94bbd83919857c73",
+        "authors": [
+          "Hojin Chu",
+          "Shinya Fujita"
+        ],
+        "locator": "Page 13, Problem 5.2",
+        "prior_credit": "Hojin Chu and Shinya Fujita, Removable matchings in cubic graphs, arXiv version one, December 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there a real $\\varepsilon>0$ and a threshold $N$ such that every three-vertex-connected cubic graph of order $n\\ge N$ has a two-removable matching of size at least $(1/3+\\varepsilon)n$?",
+          "title": "Improving the two-removable matching coefficient",
+          "value": "The assertion asks whether higher vertex connectivity guarantees a uniform linear gain."
+        },
+        "zh": {
+          "statement": "是否存在实数 $\\varepsilon>0$ 和整数阈值 $N$，使每个阶为 $n\\ge N$ 的三点连通三正则图都含有大小至少为 $(1/3+\\varepsilon)n$ 的二可移除匹配？",
+          "title": "改进二可移除匹配的线性系数",
+          "value": "这一命题问更高点连通度能否统一提高线性系数。"
+        }
+      }
+    }
+  }
 }
